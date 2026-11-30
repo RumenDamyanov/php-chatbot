@@ -10,5 +10,4 @@ it('can instantiate the Symfony adapter', function () {
     }
     $bundle = new PhpChatbotBundle();
     expect($bundle)->toBeInstanceOf(PhpChatbotBundle::class);
-}
-);
+});

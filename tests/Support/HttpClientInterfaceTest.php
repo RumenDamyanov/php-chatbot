@@ -17,7 +17,7 @@ test('HttpClientInterface has post method', function () {
 test('HttpClientInterface post method has correct signature', function () {
     $reflection = new \ReflectionClass(HttpClientInterface::class);
     $method = $reflection->getMethod('post');
-    
+
     expect($method->getNumberOfParameters())->toBe(4);
     expect($method->getNumberOfRequiredParameters())->toBe(3);
 });

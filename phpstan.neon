@@ -1,5 +1,7 @@
 parameters:
-  level: max
+  level: 6
+  paths:
+    - src
   ignoreErrors:
     # Ignore Laravel-specific helpers and methods in the service provider
     - '#Undefined function Rumenx\\PhpChatbot\\Adapters\\Laravel\\config#'

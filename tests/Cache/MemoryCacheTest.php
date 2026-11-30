@@ -51,7 +51,7 @@ it('checks if key exists', function () {
     $key = 'test-key';
 
     expect($this->cache->has($key))->toBeFalse();
-    
+
     $this->cache->set($key, $response);
     expect($this->cache->has($key))->toBeTrue();
 });
@@ -77,7 +77,7 @@ it('clears all cached entries', function () {
     $this->cache->set('key3', ChatResponse::fromString('Test 3', 'model'));
 
     expect($this->cache->clear())->toBeTrue();
-    
+
     expect($this->cache->has('key1'))->toBeFalse();
     expect($this->cache->has('key2'))->toBeFalse();
     expect($this->cache->has('key3'))->toBeFalse();
@@ -135,13 +135,12 @@ it('includes custom cache key components', function () {
 it('provides cache statistics', function () {
     $this->cache->set('key1', ChatResponse::fromString('Test 1', 'model'), 3600);
     $this->cache->set('key2', ChatResponse::fromString('Test 2', 'model'), 1);
-    
+
     sleep(2); // Expire key2
 
     $stats = $this->cache->getStats();
-    
+
     expect($stats)->toBeArray();
     expect($stats)->toHaveKeys(['count', 'expired', 'valid']);
     expect($stats['count'])->toBe(2);
 });
-

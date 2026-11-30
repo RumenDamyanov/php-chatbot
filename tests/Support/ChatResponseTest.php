@@ -10,7 +10,7 @@ describe('ChatResponse', function () {
     it('creates instance with content and metadata', function () {
         $metadata = new ResponseMetadata('gpt-4o');
         $response = new ChatResponse('Hello, world!', $metadata);
-        
+
         expect($response->getContent())->toBe('Hello, world!');
         expect($response->getMetadata())->toBe($metadata);
     });
@@ -18,7 +18,7 @@ describe('ChatResponse', function () {
     it('converts to string', function () {
         $metadata = new ResponseMetadata('gpt-4o');
         $response = new ChatResponse('Hello, world!', $metadata);
-        
+
         expect((string) $response)->toBe('Hello, world!');
         expect($response->__toString())->toBe('Hello, world!');
     });
@@ -27,7 +27,7 @@ describe('ChatResponse', function () {
         $tokenUsage = new TokenUsage(100, 50, 150);
         $metadata = new ResponseMetadata('gpt-4o', $tokenUsage);
         $response = new ChatResponse('Hello', $metadata);
-        
+
         expect($response->getTokenUsage())->toBe($tokenUsage);
         expect($response->hasTokenUsage())->toBeTrue();
     });
@@ -35,7 +35,7 @@ describe('ChatResponse', function () {
     it('handles missing token usage', function () {
         $metadata = new ResponseMetadata('gpt-4o');
         $response = new ChatResponse('Hello', $metadata);
-        
+
         expect($response->getTokenUsage())->toBeNull();
         expect($response->hasTokenUsage())->toBeFalse();
     });
@@ -43,14 +43,14 @@ describe('ChatResponse', function () {
     it('gets model from metadata', function () {
         $metadata = new ResponseMetadata('gpt-4o-mini');
         $response = new ChatResponse('Hello', $metadata);
-        
+
         expect($response->getModel())->toBe('gpt-4o-mini');
     });
 
     it('gets finish reason from metadata', function () {
         $metadata = new ResponseMetadata('gpt-4o', null, 'stop');
         $response = new ChatResponse('Hello', $metadata);
-        
+
         expect($response->getFinishReason())->toBe('stop');
     });
 
@@ -63,7 +63,7 @@ describe('ChatResponse', function () {
             'Hello',
             new ResponseMetadata('gpt-4o', null, 'stop')
         );
-        
+
         expect($truncated->wasTruncated())->toBeTrue();
         expect($notTruncated->wasTruncated())->toBeFalse();
     });
@@ -77,7 +77,7 @@ describe('ChatResponse', function () {
             'Hello',
             new ResponseMetadata('gpt-4o', null, 'stop')
         );
-        
+
         expect($filtered->wasFiltered())->toBeTrue();
         expect($notFiltered->wasFiltered())->toBeFalse();
     });
@@ -91,7 +91,7 @@ describe('ChatResponse', function () {
             'Hello',
             new ResponseMetadata('gpt-4o', null, 'length')
         );
-        
+
         expect($normal->wasCompletedNormally())->toBeTrue();
         expect($abnormal->wasCompletedNormally())->toBeFalse();
     });
@@ -100,9 +100,9 @@ describe('ChatResponse', function () {
         $tokenUsage = new TokenUsage(100, 50, 150);
         $metadata = new ResponseMetadata('gpt-4o', $tokenUsage, 'stop');
         $response = new ChatResponse('Hello, world!', $metadata);
-        
+
         $array = $response->toArray();
-        
+
         expect($array)->toBeArray();
         expect($array['content'])->toBe('Hello, world!');
         expect($array['metadata'])->toBeArray();
@@ -112,9 +112,9 @@ describe('ChatResponse', function () {
     it('generates summary for short content', function () {
         $metadata = new ResponseMetadata('gpt-4o');
         $response = new ChatResponse('Short text', $metadata);
-        
+
         $summary = $response->getSummary();
-        
+
         expect($summary)->toBeString();
         expect($summary)->toContain('gpt-4o');
         expect($summary)->toContain('Short text');
@@ -125,7 +125,7 @@ describe('ChatResponse', function () {
         $metadata = new ResponseMetadata('gpt-4o', null, 'stop');
         $response = new ChatResponse($longContent, $metadata);
         $summary = $response->getSummary();
-        
+
         expect($summary)->toBeString();
         expect($summary)->toContain('...');
         // The preview itself is truncated at 50 chars
@@ -135,7 +135,7 @@ describe('ChatResponse', function () {
 
     it('creates from simple string', function () {
         $response = ChatResponse::fromString('Hello, world!', 'test-model');
-        
+
         expect($response->getContent())->toBe('Hello, world!');
         expect($response->getModel())->toBe('test-model');
         expect($response->hasTokenUsage())->toBeFalse();
@@ -160,9 +160,9 @@ describe('ChatResponse', function () {
             ],
             'system_fingerprint' => 'fp_123'
         ];
-        
+
         $response = ChatResponse::fromOpenAI('Hello!', $openAiResponse);
-        
+
         expect($response->getContent())->toBe('Hello!');
         expect($response->getModel())->toBe('gpt-4o-mini');
         expect($response->getFinishReason())->toBe('stop');
@@ -183,9 +183,9 @@ describe('ChatResponse', function () {
                 'output_tokens' => 30
             ]
         ];
-        
+
         $response = ChatResponse::fromAnthropic('Hello from Claude!', $anthropicResponse);
-        
+
         expect($response->getContent())->toBe('Hello from Claude!');
         expect($response->getModel())->toBe('claude-3-5-sonnet-20241022');
         expect($response->getFinishReason())->toBe('end_turn');
@@ -208,9 +208,9 @@ describe('ChatResponse', function () {
                 'totalTokenCount' => 40
             ]
         ];
-        
+
         $response = ChatResponse::fromGemini('Hello from Gemini!', $geminiResponse, 'gemini-1.5-pro');
-        
+
         expect($response->getContent())->toBe('Hello from Gemini!');
         expect($response->getModel())->toBe('gemini-1.5-pro');
         expect($response->getFinishReason())->toBe('stop');
@@ -224,9 +224,9 @@ describe('ChatResponse', function () {
             'model' => 'gpt-4o',
             'choices' => [['finish_reason' => 'stop']]
         ];
-        
+
         $response = ChatResponse::fromOpenAI('Hello!', $openAiResponse);
-        
+
         expect($response->getContent())->toBe('Hello!');
         expect($response->hasTokenUsage())->toBeFalse();
     });
@@ -236,9 +236,9 @@ describe('ChatResponse', function () {
             'model' => 'claude-3-sonnet',
             'stop_reason' => 'end_turn'
         ];
-        
+
         $response = ChatResponse::fromAnthropic('Hello!', $anthropicResponse);
-        
+
         expect($response->getContent())->toBe('Hello!');
         expect($response->hasTokenUsage())->toBeFalse();
     });
@@ -247,11 +247,10 @@ describe('ChatResponse', function () {
         $geminiResponse = [
             'candidates' => [['finishReason' => 'STOP']]
         ];
-        
+
         $response = ChatResponse::fromGemini('Hello!', $geminiResponse, 'gemini-1.5-flash');
-        
+
         expect($response->getContent())->toBe('Hello!');
         expect($response->hasTokenUsage())->toBeFalse();
     });
 });
-

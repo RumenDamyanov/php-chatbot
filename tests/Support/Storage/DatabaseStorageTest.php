@@ -126,7 +126,7 @@ describe('DatabaseStorage', function () {
 
     it('handles concurrent updates', function () {
         $sessionId = 'concurrent-session';
-        
+
         $this->storage->store($sessionId, ['messages' => [['content' => 'First']]]);
         $this->storage->store($sessionId, ['messages' => [['content' => 'Second']]]);
 
@@ -158,7 +158,7 @@ describe('DatabaseStorage', function () {
     it('handles large data', function () {
         $sessionId = 'large-session';
         $messages = [];
-        
+
         for ($i = 0; $i < 100; $i++) {
             $messages[] = ['role' => 'user', 'content' => str_repeat('A', 1000)];
         }
@@ -185,7 +185,7 @@ describe('DatabaseStorage', function () {
 
     it('handles corrupted JSON in database gracefully', function () {
         $sessionId = 'test-session';
-        
+
         // Manually insert corrupted JSON
         $stmt = $this->pdo->prepare("INSERT INTO chatbot_conversations (session_id, data, updated_at) VALUES (?, ?, ?)");
         $stmt->execute([$sessionId, 'invalid json{', date('Y-m-d H:i:s')]);
@@ -274,10 +274,10 @@ describe('DatabaseStorage', function () {
     it('returns false when deleting non-existent session', function () {
         // First check it doesn't exist
         expect($this->storage->exists('non-existent'))->toBeFalse();
-        
+
         // Delete should still succeed (idempotent)
         $result = $this->storage->delete('non-existent');
-        
+
         // SQLite/PDO returns true even if no rows affected
         expect($result)->toBeTrue();
     });

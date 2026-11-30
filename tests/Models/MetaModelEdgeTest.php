@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\MetaModel;
 
 it('MetaModel throws exception if context missing', function () {
@@ -47,8 +46,9 @@ it('MetaModel throws NetworkException on cURL error', function () {
 });
 
 it('MetaModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends MetaModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends MetaModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate missing choices
             return \Rumenx\PhpChatbot\Support\ChatResponse::fromString('[Meta] No response.', 'llama-3-70b');
         }
@@ -58,8 +58,9 @@ it('MetaModel returns fallback if choices missing', function () {
 });
 
 it('MetaModel handles exception', function () {
-    $model = new class('dummy') extends MetaModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends MetaModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             throw new \Exception('Simulated');
         }
     };
@@ -75,7 +76,7 @@ it('MetaModel handles exception', function () {
 it(
     'MetaModel handles max_tokens and temperature in context',
     function () {
-        $model = new class('dummy') extends MetaModel {
+        $model = new class ('dummy') extends MetaModel {
             /**
              * Stores the last data array for test assertions.
              *
@@ -94,12 +95,14 @@ it(
             {
                 $tokens = 128;
                 $temperature = 0.7;
-                if (isset($context['max_tokens'])
+                if (
+                    isset($context['max_tokens'])
                     && is_numeric($context['max_tokens'])
                 ) {
                     $tokens = (int) $context['max_tokens'];
                 }
-                if (isset($context['temperature'])
+                if (
+                    isset($context['temperature'])
                     && is_numeric($context['temperature'])
                 ) {
                     $temperature = (float) $context['temperature'];
@@ -126,7 +129,7 @@ it(
 it(
     'MetaModel returns content if API response is valid',
     function () {
-        $model = new class('dummy') extends MetaModel {
+        $model = new class ('dummy') extends MetaModel {
             /**
              * Test override to simulate valid API response.
              *
@@ -146,7 +149,8 @@ it(
                         ]
                     ]
                 ];
-                if (is_array($response)
+                if (
+                    is_array($response)
                     && isset($response['choices'][0]['message']['content'])
                     && is_string($response['choices'][0]['message']['content'])
                 ) {
@@ -181,7 +185,7 @@ it(
 it(
     'MetaModel catch block returns exception message',
     function () {
-        $model = new class('dummy') extends MetaModel {
+        $model = new class ('dummy') extends MetaModel {
             /**
              * Simulate catch block for exception message.
              *
@@ -207,7 +211,7 @@ it(
 it(
     'MetaModel returns fallback if choices key missing',
     function () {
-        $model = new class('dummy') extends MetaModel {
+        $model = new class ('dummy') extends MetaModel {
             /**
              * Simulate API returning JSON without choices key.
              *
@@ -220,7 +224,8 @@ it(
             {
                 $response = json_encode(['foo' => 'bar']);
                 $decoded = json_decode($response, true);
-                if (is_array($decoded)
+                if (
+                    is_array($decoded)
                     && isset($decoded['choices'][0]['message']['content'])
                     && is_string($decoded['choices'][0]['message']['content'])
                 ) {

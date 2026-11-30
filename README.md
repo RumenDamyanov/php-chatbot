@@ -20,15 +20,16 @@ This is the PHP implementation of our multi-language chatbot library:
 - 📘 **[npm-chatbot](https://github.com/RumenDamyanov/npm-chatbot)** - TypeScript/JavaScript implementation
 - 🔷 **[go-chatbot](https://github.com/RumenDamyanov/go-chatbot)** - Go implementation
 
-All implementations share the same API design and features, making it easy to switch between languages or maintain consistency across polyglot projects.
+These are the chatbot packages for PHP, TypeScript, and Go.
 
 ## 🔗 Recommended Projects
 
-If you find **php-chatbot** useful, you might also be interested in these related projects:
-
-- 🔍 **[php-seo](https://github.com/RumenDamyanov/php-seo)** - Comprehensive SEO toolkit for PHP applications
-- 🗺️ **[php-sitemap](https://github.com/RumenDamyanov/php-sitemap)** - Dynamic XML sitemap generator for PHP
-- 🌍 **[php-geolocation](https://github.com/RumenDamyanov/php-geolocation)** - IP geolocation and geographic data tools
+- 📅 **[php-calendar](https://github.com/RumenDamyanov/php-calendar)** - RFC 5545 calendar files for Laravel, Symfony, and plain PHP
+- 📰 **[php-feed](https://github.com/RumenDamyanov/php-feed)** - RSS and Atom feeds
+- 🌍 **[php-geolocation](https://github.com/RumenDamyanov/php-geolocation)** - Cloudflare visitor country, language, and client headers
+- 🔍 **[php-seo](https://github.com/RumenDamyanov/php-seo)** - Meta tags, structured data, and SEO helpers
+- 🗺️ **[php-sitemap](https://github.com/RumenDamyanov/php-sitemap)** - XML, HTML, text, and Google News sitemaps
+- 👤 **[php-vcard](https://github.com/RumenDamyanov/php-vcard)** - vCard contact files for PHP applications
 
 ## Features
 
@@ -597,10 +598,7 @@ composer test
 ## Running Tests with Coverage
 
 ```sh
-composer test
-# or for coverage with minimum threshold
-./vendor/bin/pest --coverage --min=80
-# current coverage: 80.6% ✅
+composer coverage
 ```
 
 ## Static Analysis

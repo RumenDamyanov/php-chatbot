@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\DeepSeekAiModel;
 
 require_once __DIR__ . '/DummyLogger.php';
@@ -81,7 +80,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        $model = new class('dummy') extends DeepSeekAiModel {
+        $model = new class ('dummy') extends DeepSeekAiModel {
             /**
              * Simulate missing choices in DeepSeek response.
              *
@@ -117,7 +116,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        $model = new class('dummy') extends DeepSeekAiModel {
+        $model = new class ('dummy') extends DeepSeekAiModel {
             /**
              * Simulate exception in DeepSeek response.
              *
@@ -146,7 +145,7 @@ it(
 it(
     'DeepSeekAiModel uses max_tokens from context',
     function () {
-        $model = new class('dummy') extends DeepSeekAiModel {
+        $model = new class ('dummy') extends DeepSeekAiModel {
             /**
              * Last max_tokens value used.
              *
@@ -164,7 +163,8 @@ it(
             public function getResponse(string $input, array $context = []): ChatResponse
             {
                 $maxTokens = 256;
-                if (isset($context['max_tokens'])
+                if (
+                    isset($context['max_tokens'])
                     && is_numeric($context['max_tokens'])
                 ) {
                     $tokens = $context['max_tokens'];
@@ -187,7 +187,7 @@ it(
     'DeepSeekAiModel logs exception in catch block',
     function () {
         $logger = new DummyLogger();
-        $model = new class('dummy') extends DeepSeekAiModel {
+        $model = new class ('dummy') extends DeepSeekAiModel {
             /**
              * Simulate exception and logger in catch block.
              *
@@ -201,7 +201,8 @@ it(
                 try {
                     throw new \Exception('Edge!');
                 } catch (\Throwable $e) {
-                    if (isset($context['logger'])
+                    if (
+                        isset($context['logger'])
                         && $context['logger'] instanceof \Psr\Log\LoggerInterface
                     ) {
                         $context['logger']->error(
@@ -226,7 +227,7 @@ it(
 it(
     'DeepSeekAiModel catch block JSON encode fallback',
     function () {
-        $model = new class('dummy') extends DeepSeekAiModel {
+        $model = new class ('dummy') extends DeepSeekAiModel {
             /**
              * Simulate json_encode failure in catch block.
              *

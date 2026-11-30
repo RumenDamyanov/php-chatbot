@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\GeminiModel;
 
 it('GeminiModel throws ApiException if context missing', function () {
@@ -47,8 +46,9 @@ it('GeminiModel throws NetworkException on cURL error', function () {
 });
 
 it('GeminiModel returns fallback if candidates missing', function () {
-    $model = new class('dummy') extends GeminiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends GeminiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate missing candidates
             return ChatResponse::fromString('[Google Gemini] No response.', 'gemini-1.5-pro');
         }
@@ -58,8 +58,9 @@ it('GeminiModel returns fallback if candidates missing', function () {
 });
 
 it('GeminiModel handles exception', function () {
-    $model = new class('dummy') extends GeminiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends GeminiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             throw new \Exception('Simulated');
         }
     };
@@ -75,7 +76,7 @@ it('GeminiModel handles exception', function () {
 it(
     'GeminiModel returns content if API response is valid',
     function () {
-        $model = new class('dummy') extends GeminiModel {
+        $model = new class ('dummy') extends GeminiModel {
             /**
              * Simulate valid Gemini API response.
              *
@@ -97,7 +98,8 @@ it(
                         ]
                     ]
                 ];
-                if (is_array($response)
+                if (
+                    is_array($response)
                     && isset(
                         $response['candidates'][0]['content']['parts'][0]['text']
                     )

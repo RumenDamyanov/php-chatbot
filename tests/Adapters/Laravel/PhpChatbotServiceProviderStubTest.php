@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 /**
  * PhpChatbotServiceProviderStubTest
  *
@@ -12,6 +13,7 @@ declare(strict_types=1);
  * @license  https://opensource.org/licenses/MIT MIT License
  * @link     https://github.com/RumenDamyanov/php-chatbot
  */
+
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Adapters\Laravel\PhpChatbotServiceProviderStub;

@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\OllamaModel;
 
 it(
@@ -74,7 +73,7 @@ it(
         // or skip this in CI
         // For now, just check that invalid JSON triggers the error branch
         // This is a placeholder for a more advanced mock
-        $stub = new class(
+        $stub = new class (
             [
                 'base_url' => 'http://localhost:11434',
                 'model' => 'llama2'

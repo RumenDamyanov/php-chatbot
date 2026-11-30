@@ -8,7 +8,7 @@ use Rumenx\PhpChatbot\Support\HttpClientInterface;
 
 /**
  * Mock HTTP Client for testing streaming functionality.
- * 
+ *
  * Simulates SSE streaming responses without actual network calls.
  */
 class MockHttpClient implements HttpClientInterface
@@ -24,7 +24,7 @@ class MockHttpClient implements HttpClientInterface
 
     /**
      * Set mock response data (SSE format for streaming).
-     * 
+     *
      * @param string $response The mock response data
      * @return self
      */
@@ -36,7 +36,7 @@ class MockHttpClient implements HttpClientInterface
 
     /**
      * Configure the mock to simulate a failure.
-     * 
+     *
      * @param string $message Error message
      * @return self
      */
@@ -49,7 +49,7 @@ class MockHttpClient implements HttpClientInterface
 
     /**
      * Reset the mock to success state.
-     * 
+     *
      * @return self
      */
     public function reset(): self
@@ -62,7 +62,7 @@ class MockHttpClient implements HttpClientInterface
 
     /**
      * Execute a mock HTTP POST request with streaming support.
-     * 
+     *
      * @param string $url The URL to request (ignored in mock)
      * @param array<string, mixed> $headers HTTP headers (ignored in mock)
      * @param string $body The request body (ignored in mock)

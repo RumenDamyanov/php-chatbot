@@ -65,9 +65,13 @@ it('MetaModel sendMessage returns placeholder', function () {
 });
 
 it('DeepSeekAiModel handles exception', function () {
-    $model = new class('dummy') extends DeepSeekAiModel {
-        protected function causeException() { throw new \Exception('Simulated exception'); }
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends DeepSeekAiModel {
+        protected function causeException()
+        {
+            throw new \Exception('Simulated exception');
+        }
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 $this->causeException();
             } catch (\Throwable $e) {
@@ -85,9 +89,13 @@ it('DeepSeekAiModel handles exception', function () {
 });
 
 it('GeminiModel handles exception', function () {
-    $model = new class('dummy') extends GeminiModel {
-        protected function causeException() { throw new \Exception('Simulated exception'); }
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends GeminiModel {
+        protected function causeException()
+        {
+            throw new \Exception('Simulated exception');
+        }
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 $this->causeException();
             } catch (\Throwable $e) {
@@ -101,9 +109,13 @@ it('GeminiModel handles exception', function () {
 });
 
 it('MetaModel handles exception', function () {
-    $model = new class('dummy') extends MetaModel {
-        protected function causeException() { throw new \Exception('Simulated exception'); }
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends MetaModel {
+        protected function causeException()
+        {
+            throw new \Exception('Simulated exception');
+        }
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 $this->causeException();
             } catch (\Throwable $e) {
@@ -117,9 +129,13 @@ it('MetaModel handles exception', function () {
 });
 
 it('XaiModel handles exception', function () {
-    $model = new class('dummy') extends XaiModel {
-        protected function causeException() { throw new \Exception('Simulated exception'); }
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends XaiModel {
+        protected function causeException()
+        {
+            throw new \Exception('Simulated exception');
+        }
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 $this->causeException();
             } catch (\Throwable $e) {

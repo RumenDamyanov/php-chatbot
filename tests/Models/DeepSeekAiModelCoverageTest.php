@@ -52,8 +52,9 @@ it('DeepSeekAiModel setModel/getModel edge cases', function () {
 });
 
 it('DeepSeekAiModel handles json_encode failure', function () {
-    $model = new class('dummy') extends DeepSeekAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends DeepSeekAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate json_encode failure by returning false
             $result = json_encode(fopen('php://memory', 'r')) ?: '{"status":"error","message":"[DeepSeek] JSON encode failed."}';
             return \Rumenx\PhpChatbot\Support\ChatResponse::fromString($result, 'deepseek-chat');

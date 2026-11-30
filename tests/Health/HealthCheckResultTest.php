@@ -76,4 +76,3 @@ it('stores duration', function () {
 
     expect($result->getDuration())->toBe(0.123);
 });
-

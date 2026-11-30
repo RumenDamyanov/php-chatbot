@@ -8,7 +8,7 @@ use Rumenx\PhpChatbot\Support\ResponseMetadata;
 describe('ResponseMetadata', function () {
     it('creates instance with required parameters', function () {
         $metadata = new ResponseMetadata('gpt-4o-mini');
-        
+
         expect($metadata->getModel())->toBe('gpt-4o-mini');
         expect($metadata->getTokenUsage())->toBeNull();
         expect($metadata->getFinishReason())->toBeNull();
@@ -24,7 +24,7 @@ describe('ResponseMetadata', function () {
             created: 1234567890,
             extra: ['system_fingerprint' => 'fp_123']
         );
-        
+
         expect($metadata->getModel())->toBe('gpt-4o');
         expect($metadata->getTokenUsage())->toBe($tokenUsage);
         expect($metadata->getFinishReason())->toBe('stop');
@@ -39,7 +39,7 @@ describe('ResponseMetadata', function () {
             new TokenUsage(100, 50, 150)
         );
         $metadataWithoutUsage = new ResponseMetadata('gpt-4o');
-        
+
         expect($metadataWithUsage->hasTokenUsage())->toBeTrue();
         expect($metadataWithoutUsage->hasTokenUsage())->toBeFalse();
     });
@@ -53,7 +53,7 @@ describe('ResponseMetadata', function () {
             null,
             ['key1' => 'value1', 'key2' => 'value2']
         );
-        
+
         expect($metadata->getExtraValue('key1'))->toBe('value1');
         expect($metadata->getExtraValue('key2'))->toBe('value2');
         expect($metadata->getExtraValue('key3'))->toBeNull();
@@ -65,7 +65,7 @@ describe('ResponseMetadata', function () {
         $truncated2 = new ResponseMetadata('gpt-4o', null, 'max_tokens');
         $truncated3 = new ResponseMetadata('gpt-4o', null, 'truncated');
         $notTruncated = new ResponseMetadata('gpt-4o', null, 'stop');
-        
+
         expect($truncated1->wasTruncated())->toBeTrue();
         expect($truncated2->wasTruncated())->toBeTrue();
         expect($truncated3->wasTruncated())->toBeTrue();
@@ -77,7 +77,7 @@ describe('ResponseMetadata', function () {
         $filtered2 = new ResponseMetadata('gpt-4o', null, 'safety');
         $filtered3 = new ResponseMetadata('gpt-4o', null, 'policy_violation');
         $notFiltered = new ResponseMetadata('gpt-4o', null, 'stop');
-        
+
         expect($filtered1->wasFiltered())->toBeTrue();
         expect($filtered2->wasFiltered())->toBeTrue();
         expect($filtered3->wasFiltered())->toBeTrue();
@@ -87,7 +87,7 @@ describe('ResponseMetadata', function () {
     it('detects normal completion', function () {
         $normal = new ResponseMetadata('gpt-4o', null, 'stop');
         $abnormal = new ResponseMetadata('gpt-4o', null, 'length');
-        
+
         expect($normal->wasCompletedNormally())->toBeTrue();
         expect($abnormal->wasCompletedNormally())->toBeFalse();
     });
@@ -102,9 +102,9 @@ describe('ResponseMetadata', function () {
             created: 1234567890,
             extra: ['test' => 'value']
         );
-        
+
         $array = $metadata->toArray();
-        
+
         expect($array)->toBeArray();
         expect($array['model'])->toBe('gpt-4o');
         expect($array['token_usage'])->toBeArray();
@@ -118,7 +118,7 @@ describe('ResponseMetadata', function () {
         $tokenUsage = new TokenUsage(100, 50, 150);
         $metadata = new ResponseMetadata('gpt-4o', $tokenUsage, 'stop', 'msg_123', time());
         $summary = $metadata->getSummary();
-        
+
         expect($summary)->toBeString();
         expect($summary)->toContain('gpt-4o');
         expect($summary)->toContain('stop');
@@ -127,9 +127,9 @@ describe('ResponseMetadata', function () {
 
     it('generates summary without token usage', function () {
         $metadata = new ResponseMetadata('gpt-4o', null, 'stop');
-        
+
         $summary = $metadata->getSummary();
-        
+
         expect($summary)->toBeString();
         expect($summary)->toContain('gpt-4o');
         expect($summary)->toContain('stop');
@@ -137,11 +137,10 @@ describe('ResponseMetadata', function () {
 
     it('handles null finish reason in summary', function () {
         $metadata = new ResponseMetadata('gpt-4o');
-        
+
         $summary = $metadata->getSummary();
-        
+
         expect($summary)->toBeString();
         expect($summary)->toContain('gpt-4o');
     });
 });
-

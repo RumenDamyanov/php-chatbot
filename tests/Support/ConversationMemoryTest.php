@@ -25,7 +25,7 @@ describe('ConversationMemory', function () {
 
     it('adds messages to conversation history', function () {
         $sessionId = 'test-session-1';
-        
+
         $this->memory->addMessage($sessionId, 'user', 'Hello');
         $this->memory->addMessage($sessionId, 'assistant', 'Hi there!');
 
@@ -113,7 +113,7 @@ describe('ConversationMemory', function () {
 
     it('returns formatted history for AI models', function () {
         $sessionId = 'test-session-4';
-        
+
         $this->memory->addMessage($sessionId, 'user', 'Hello');
         $this->memory->addMessage($sessionId, 'assistant', 'Hi there!');
         $this->memory->addMessage($sessionId, 'user', 'How are you?');
@@ -140,7 +140,7 @@ describe('ConversationMemory', function () {
 
     it('can be disabled', function () {
         $sessionId = 'test-session-6';
-        
+
         $this->memory->setEnabled(false);
         expect($this->memory->isEnabled())->toBeFalse();
 
@@ -151,7 +151,7 @@ describe('ConversationMemory', function () {
 
     it('can be re-enabled', function () {
         $sessionId = 'test-session-7';
-        
+
         $this->memory->setEnabled(false);
         $this->memory->addMessage($sessionId, 'user', 'Hello');
         expect($this->memory->getHistory($sessionId))->toBeEmpty();
@@ -168,9 +168,9 @@ describe('ConversationMemory', function () {
 
     it('includes timestamps in stored messages', function () {
         $sessionId = 'test-session-8';
-        
+
         $this->memory->addMessage($sessionId, 'user', 'Hello');
-        
+
         $history = $this->memory->getHistory($sessionId);
 
         expect($history[0])->toHaveKey('timestamp');

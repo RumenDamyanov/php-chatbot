@@ -43,7 +43,7 @@ it('is not critical by default', function () {
 
 it('allows custom name and critical flag', function () {
     $checker = new StorageHealthChecker($this->storage, 'File Storage', true);
-    
+
     expect($checker->getName())->toBe('File Storage');
     expect($checker->isCritical())->toBeTrue();
 });
@@ -60,4 +60,3 @@ it('measures check duration', function () {
 
     expect($result->getDuration())->toBeGreaterThan(0);
 });
-

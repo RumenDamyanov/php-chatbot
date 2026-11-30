@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\XaiModel;
 
 it('XaiModel throws ApiException if context missing', function () {
@@ -47,8 +46,9 @@ it('XaiModel throws NetworkException on cURL error', function () {
 });
 
 it('XaiModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends XaiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends XaiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate missing choices
             return \Rumenx\PhpChatbot\Support\ChatResponse::fromString('[xAI] No response.', 'grok-beta');
         }
@@ -58,8 +58,9 @@ it('XaiModel returns fallback if choices missing', function () {
 });
 
 it('XaiModel handles exception', function () {
-    $model = new class('dummy') extends XaiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends XaiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             throw new \Exception('Simulated');
         }
     };
@@ -75,7 +76,7 @@ it('XaiModel handles exception', function () {
 it(
     'XaiModel returns content if API response is valid',
     function () {
-        $model = new class('dummy') extends XaiModel {
+        $model = new class ('dummy') extends XaiModel {
             /**
              * Simulate valid xAI API response.
              *
@@ -95,7 +96,8 @@ it(
                         ]
                     ]
                 ];
-                if (is_array($response)
+                if (
+                    is_array($response)
                     && isset($response['choices'][0]['message']['content'])
                     && is_string($response['choices'][0]['message']['content'])
                 ) {
@@ -112,7 +114,7 @@ it(
 it(
     'XaiModel uses max_tokens and temperature from context',
     function () {
-        $model = new class('dummy') extends XaiModel {
+        $model = new class ('dummy') extends XaiModel {
             public $lastData = [];
             /**
              * Capture max_tokens and temperature for test.
@@ -126,12 +128,14 @@ it(
             {
                 $maxTokens = 256;
                 $temperature = 0.7;
-                if (isset($context['max_tokens'])
+                if (
+                    isset($context['max_tokens'])
                     && is_numeric($context['max_tokens'])
                 ) {
                     $maxTokens = (int) $context['max_tokens'];
                 }
-                if (isset($context['temperature'])
+                if (
+                    isset($context['temperature'])
                     && is_numeric($context['temperature'])
                 ) {
                     $temperature = (float) $context['temperature'];

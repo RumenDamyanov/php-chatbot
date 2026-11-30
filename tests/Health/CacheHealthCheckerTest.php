@@ -32,7 +32,7 @@ it('is not critical by default', function () {
 
 it('allows custom name and critical flag', function () {
     $checker = new CacheHealthChecker($this->cache, 'Redis Cache', true);
-    
+
     expect($checker->getName())->toBe('Redis Cache');
     expect($checker->isCritical())->toBeTrue();
 });
@@ -58,4 +58,3 @@ it('measures check duration', function () {
 
     expect($result->getDuration())->toBeGreaterThan(0);
 });
-

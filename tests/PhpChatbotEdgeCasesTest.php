@@ -6,21 +6,25 @@ use Rumenx\PhpChatbot\PhpChatbot;
 use Rumenx\PhpChatbot\Contracts\AiModelInterface;
 use Rumenx\PhpChatbot\Support\ChatResponse;
 
-class DummyModel implements AiModelInterface {
+class DummyModel implements AiModelInterface
+{
     public array $calls = [];
-    public function getResponse(string $input, array $context = []): ChatResponse {
+    public function getResponse(string $input, array $context = []): ChatResponse
+    {
         $this->calls[] = [$input, $context];
         if (isset($context['throw'])) {
             throw new \RuntimeException('Dummy error');
         }
         return ChatResponse::fromString('dummy:' . $input, 'dummy-model');
     }
-    
-    public function getModel(): string {
+
+    public function getModel(): string
+    {
         return 'dummy-model';
     }
-    
-    public function setModel(string $model): void {
+
+    public function setModel(string $model): void
+    {
         // No-op for test mock
     }
 }

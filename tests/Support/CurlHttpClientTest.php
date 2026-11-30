@@ -17,7 +17,7 @@ test('CurlHttpClient can be instantiated', function () {
 
 test('CurlHttpClient throws RuntimeException on invalid URL', function () {
     $client = new CurlHttpClient();
-    
+
     $client->post(
         'invalid-url-without-protocol',
         ['Content-Type' => 'application/json'],
@@ -27,7 +27,7 @@ test('CurlHttpClient throws RuntimeException on invalid URL', function () {
 
 test('CurlHttpClient throws RuntimeException on unreachable host', function () {
     $client = new CurlHttpClient();
-    
+
     $client->post(
         'http://localhost:99999/invalid',
         ['Content-Type' => 'application/json'],
@@ -38,12 +38,12 @@ test('CurlHttpClient throws RuntimeException on unreachable host', function () {
 test('CurlHttpClient handles streaming callback invocation', function () {
     $client = new CurlHttpClient();
     $callbackInvoked = false;
-    
+
     $streamCallback = function ($ch, $chunk) use (&$callbackInvoked) {
         $callbackInvoked = true;
         return strlen($chunk);
     };
-    
+
     try {
         // This will fail but should invoke the callback before failing
         $client->post(
@@ -69,7 +69,7 @@ test('CurlHttpClient returns empty string when using streaming callback', functi
 test('CurlHttpClient converts headers correctly', function () {
     // Test that headers are properly formatted
     $client = new CurlHttpClient();
-    
+
     // This will fail (unreachable host) but will test header conversion
     try {
         $client->post(

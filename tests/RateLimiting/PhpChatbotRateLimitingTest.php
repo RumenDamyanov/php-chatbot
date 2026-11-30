@@ -175,4 +175,3 @@ it('allows runtime config to override defaults', function () {
     expect(fn() => $chatbot->ask('Hello 6', $config))
         ->toThrow(RateLimitException::class);
 });
-

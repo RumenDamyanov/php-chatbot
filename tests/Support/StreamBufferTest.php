@@ -57,7 +57,7 @@ test('StreamBuffer handles incomplete SSE data', function () {
     // First part of incomplete data
     $buffer->add('data: {"choices":[{"delta":');
     expect($buffer->hasChunks())->toBeFalse();
-    
+
     // Complete the data
     $buffer->add('{"content":"Test"}}]}' . "\n\n");
     expect($buffer->hasChunks())->toBeTrue();
@@ -112,7 +112,7 @@ test('StreamBuffer handles mixed SSE formats', function () {
                'data: {"type":"content_block_delta","delta":{"text":"Anthropic"}}' . "\n\n" .
                'data: {"candidates":[{"content":{"parts":[{"text":"Gemini"}]}}]}' . "\n\n";
     $buffer->add($sseData);
-    
+
     expect($buffer->getChunk())->toBe('OpenAI');
     expect($buffer->getChunk())->toBe('Anthropic');
     expect($buffer->getChunk())->toBe('Gemini');
@@ -128,7 +128,7 @@ test('StreamBuffer handles multiple add calls', function () {
     $buffer = new StreamBuffer();
     $buffer->add('data: {"choices":[{"delta":{"content":"Part1"}}]}' . "\n\n");
     $buffer->add('data: {"choices":[{"delta":{"content":"Part2"}}]}' . "\n\n");
-    
+
     expect($buffer->getChunk())->toBe('Part1');
     expect($buffer->getChunk())->toBe('Part2');
 });

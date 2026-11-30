@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 /**
  * PhpChatbotServiceProviderCoverageTest
  *
@@ -13,6 +14,7 @@ declare(strict_types=1);
  * @license  https://opensource.org/licenses/MIT MIT License
  * @link     https://github.com/RumenDamyanov/php-chatbot
  */
+
 declare(strict_types=1);
 
 namespace Rumenx\PhpChatbot\Tests\Adapters\Laravel;

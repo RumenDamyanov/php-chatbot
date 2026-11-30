@@ -11,22 +11,26 @@ describe('RedisStorage', function () {
             private array $data = [];
             private array $ttls = [];
 
-            public function set(string $key, string $value): bool {
+            public function set(string $key, string $value): bool
+            {
                 $this->data[$key] = $value;
                 return true;
             }
 
-            public function setex(string $key, int $ttl, string $value): bool {
+            public function setex(string $key, int $ttl, string $value): bool
+            {
                 $this->data[$key] = $value;
                 $this->ttls[$key] = $ttl;
                 return true;
             }
 
-            public function get(string $key) {
+            public function get(string $key)
+            {
                 return $this->data[$key] ?? false;
             }
 
-            public function del($key): int {
+            public function del($key): int
+            {
                 if (is_array($key)) {
                     $count = 0;
                     foreach ($key as $k) {
@@ -47,20 +51,23 @@ describe('RedisStorage', function () {
                 return 0;
             }
 
-            public function keys(string $pattern): array {
+            public function keys(string $pattern): array
+            {
                 // Convert Redis pattern to regex (e.g., "test:chatbot:*" -> "test:chatbot:.*")
                 $pattern = str_replace('\\*', '*', preg_quote($pattern, '/'));
                 $regex = str_replace('*', '.*', $pattern);
-                return array_filter(array_keys($this->data), function($key) use ($regex) {
+                return array_filter(array_keys($this->data), function ($key) use ($regex) {
                     return preg_match('/^' . $regex . '$/', $key);
                 });
             }
 
-            public function exists(string $key): int {
+            public function exists(string $key): int
+            {
                 return isset($this->data[$key]) ? 1 : 0;
             }
 
-            public function clear(): void {
+            public function clear(): void
+            {
                 $this->data = [];
                 $this->ttls = [];
             }
@@ -206,7 +213,7 @@ describe('RedisStorage', function () {
 
     it('handles invalid JSON when retrieving', function () {
         $sessionId = 'test-session';
-        
+
         // Manually store invalid JSON
         $this->mockRedis->set('test:chatbot:' . $sessionId, 'invalid json{');
 
@@ -244,15 +251,24 @@ describe('RedisStorage', function () {
 
     it('handles clear with exception', function () {
         $failingRedis = new class {
-            public function set() {}
-            public function get() {}
-            public function del() {}
-            public function keys() { throw new Exception('Redis keys error'); }
+            public function set()
+            {
+            }
+            public function get()
+            {
+            }
+            public function del()
+            {
+            }
+            public function keys()
+            {
+                throw new Exception('Redis keys error');
+            }
         };
 
         $storage = new RedisStorage($failingRedis, 'phpunit:chat:');
         $result = $storage->clear();
-        
+
         expect($result)->toBeFalse();
     });
 

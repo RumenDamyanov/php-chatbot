@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\AnthropicModel;
 use Rumenx\PhpChatbot\Models\DeepSeekAiModel;
 use Rumenx\PhpChatbot\Models\GeminiModel;
@@ -11,8 +10,9 @@ use Rumenx\PhpChatbot\Models\MetaModel;
 use Rumenx\PhpChatbot\Models\XaiModel;
 
 it('AnthropicModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends AnthropicModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends AnthropicModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate missing choices
             $response = [];
             $content = $response['choices'][0]['message']['content'] ?? '[Anthropic] No response.';
@@ -24,8 +24,9 @@ it('AnthropicModel returns fallback if choices missing', function () {
 });
 
 it('DeepSeekAiModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends DeepSeekAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends DeepSeekAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate API returning no choices
             $response = ['not_choices' => true];
             if (isset($context['logger']) && $context['logger'] instanceof \Psr\Log\LoggerInterface) {
@@ -39,8 +40,9 @@ it('DeepSeekAiModel returns fallback if choices missing', function () {
 });
 
 it('GeminiModel returns fallback if candidates missing', function () {
-    $model = new class('dummy') extends GeminiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends GeminiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate API returning no candidates
             $response = [];
             $content = $response['candidates'][0]['content']['parts'][0]['text'] ?? '[Google Gemini] No response.';
@@ -52,8 +54,9 @@ it('GeminiModel returns fallback if candidates missing', function () {
 });
 
 it('MetaModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends MetaModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends MetaModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate API returning no choices
             $response = [];
             $content = $response['choices'][0]['message']['content'] ?? '[Meta] No response.';
@@ -65,8 +68,9 @@ it('MetaModel returns fallback if choices missing', function () {
 });
 
 it('XaiModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends XaiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy') extends XaiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate API returning no choices
             $response = [];
             $content = $response['choices'][0]['message']['content'] ?? '[xAI] No response.';

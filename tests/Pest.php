@@ -43,7 +43,7 @@ expect()->extend('toBeOne', function () {
 
 /**
  * Set up environment for tests to avoid SSL certificate issues on macOS
- * 
+ *
  * This enables a test mode that disables SSL verification when using dummy API keys.
  * Safe for testing as we're not making real authenticated API calls.
  */

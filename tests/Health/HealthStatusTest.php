@@ -45,4 +45,3 @@ it('returns correct HTTP status codes', function () {
     expect(HealthStatus::UNHEALTHY->toHttpStatus())->toBe(503);
     expect(HealthStatus::UNKNOWN->toHttpStatus())->toBe(503);
 });
-

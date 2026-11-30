@@ -19,7 +19,7 @@ it('caches responses and returns cached version on second request', function () 
     $chatbot = new PhpChatbot($this->model, [], null, null, $this->cache);
 
     $input = 'Hello, how are you?';
-    
+
     // First request - should hit the model
     $response1 = $chatbot->ask($input);
     expect($response1)->toBeString();
@@ -82,10 +82,10 @@ it('generates different cache keys for different contexts', function () {
 
     // Request with temperature 0.5
     $response1 = $chatbot->ask($input, ['temperature' => 0.5]);
-    
+
     // Request with temperature 0.9 - should NOT return cached (different context)
     $response2 = $chatbot->ask($input, ['temperature' => 0.9]);
-    
+
     expect($response1)->toBeString();
     expect($response2)->toBeString();
     // Both are valid responses, but they might be different due to context
@@ -155,4 +155,3 @@ it('caches include conversation history in key generation', function () {
     $response1 = $chatbot->ask('Hello');
     expect($response1)->toBeString();
 });
-

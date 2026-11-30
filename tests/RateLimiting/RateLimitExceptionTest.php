@@ -75,4 +75,3 @@ it('supports exception chaining', function () {
 
     expect($exception->getPrevious())->toBe($previous);
 });
-

@@ -49,8 +49,9 @@ it('AnthropicModel throws NetworkException on cURL error', function () {
 });
 
 it('AnthropicModel returns fallback if choices missing', function () {
-    $model = new class('dummy') extends AnthropicModel {
-        public function getResponse(string $input, array $context = []): ChatResponse {
+    $model = new class ('dummy') extends AnthropicModel {
+        public function getResponse(string $input, array $context = []): ChatResponse
+        {
             // Simulate missing choices
             return ChatResponse::fromString('[Anthropic] No response.', 'claude-test');
         }
@@ -71,7 +72,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        $model = new class('dummy') extends AnthropicModel {
+        $model = new class ('dummy') extends AnthropicModel {
             /**
              * @var int|null Last max_tokens value used
              */
@@ -92,7 +93,8 @@ it(
                     $systemPrompt = $context['prompt'];
                 }
                 $maxTokens = 256;
-                if (isset($context['max_tokens'])
+                if (
+                    isset($context['max_tokens'])
                     && is_numeric($context['max_tokens'])
                 ) {
                     $tokens = $context['max_tokens'];
@@ -119,7 +121,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        $model = new class('dummy') extends AnthropicModel {
+        $model = new class ('dummy') extends AnthropicModel {
             /**
              * Simulate API returning JSON without choices key.
              *
@@ -133,7 +135,8 @@ it(
                 // Simulate API returning JSON without choices
                 $response = json_encode(['foo' => 'bar']);
                 $decoded = json_decode($response, true);
-                if (is_array($decoded)
+                if (
+                    is_array($decoded)
                     && isset($decoded['choices'][0]['message']['content'])
                     && is_string($decoded['choices'][0]['message']['content'])
                 ) {
@@ -159,7 +162,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        $model = new class('dummy') extends AnthropicModel {
+        $model = new class ('dummy') extends AnthropicModel {
             /**
              * Simulate catch block for exception message.
              *

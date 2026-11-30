@@ -301,4 +301,3 @@ it('clears all checkers', function () {
     $this->monitor->clear();
     expect($this->monitor->getCheckers())->toHaveCount(0);
 });
-

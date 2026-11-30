@@ -100,7 +100,7 @@ test('DefaultAiModel does not implement StreamableModelInterface', function () {
 test('PhpChatbot askStream throws exception for non-streaming model', function () {
     $model = new DefaultAiModel();
     $chatbot = new PhpChatbot($model);
-    
+
     try {
         $generator = $chatbot->askStream('Hello');
         // Trigger the generator to execute

@@ -44,4 +44,3 @@ it('includes model information in result', function () {
     expect($details)->toHaveKey('model');
     expect($details)->toHaveKey('response_time');
 });
-

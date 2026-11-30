@@ -159,8 +159,7 @@ it('tracks all requests for a key within each time window', function () {
 
     // All 3 requests count in the 60-second window
     expect($this->limiter->remaining($key, 5, 60))->toBe(2);
-    
+
     // But only the most recent requests count in shorter windows
     expect($this->limiter->remaining($key, 2, 1))->toBeGreaterThanOrEqual(0);
 });
-

@@ -29,7 +29,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('stores conversation history when asking questions', function () {
         $sessionId = 'test-session';
-        
+
         $this->chatbot->ask('Hello', ['sessionId' => $sessionId]);
 
         $history = $this->chatbot->getConversationHistory($sessionId);
@@ -42,7 +42,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('maintains conversation context across multiple questions', function () {
         $sessionId = 'test-session';
-        
+
         $this->chatbot->ask('Hello', ['sessionId' => $sessionId]);
         $this->chatbot->ask('How are you?', ['sessionId' => $sessionId]);
 
@@ -66,7 +66,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('clears conversation history', function () {
         $sessionId = 'test-session';
-        
+
         $this->chatbot->ask('Hello', ['sessionId' => $sessionId]);
         expect($this->chatbot->getConversationHistory($sessionId))->not->toBeEmpty();
 
@@ -94,7 +94,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('allows setting memory manager', function () {
         $newMemory = new ConversationMemory($this->storage, 5);
-        
+
         $this->chatbot->setMemory($newMemory);
 
         expect($this->chatbot->getMemory())->toBe($newMemory);
@@ -120,7 +120,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('passes conversation history to model context', function () {
         $sessionId = 'test-session';
-        
+
         // Add some history manually
         $this->memory->addMessage($sessionId, 'user', 'Previous question');
         $this->memory->addMessage($sessionId, 'assistant', 'Previous answer');
@@ -136,7 +136,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('can disable memory by setting null', function () {
         $sessionId = 'test-session';
-        
+
         $this->chatbot->ask('Hello', ['sessionId' => $sessionId]);
         expect($this->chatbot->getConversationHistory($sessionId))->toHaveCount(2);
 
@@ -177,7 +177,7 @@ describe('PhpChatbot with ConversationMemory', function () {
         $httpClient->setMockResponse($sseResponse);
 
         $model = new \Rumenx\PhpChatbot\Models\OpenAiModel(
-            'test-api-key', 
+            'test-api-key',
             'gpt-4o-mini',
             'https://api.openai.com/v1/chat/completions',
             $httpClient
@@ -202,7 +202,7 @@ describe('PhpChatbot with ConversationMemory', function () {
 
     it('maintains context when streaming multiple times', function () {
         $httpClient = new \Tests\Helpers\MockHttpClient();
-        
+
         // First streaming response
         $sseResponse1 = "data: " . json_encode([
             'id' => 'chatcmpl-123',

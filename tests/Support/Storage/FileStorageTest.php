@@ -194,7 +194,7 @@ describe('FileStorage', function () {
 
     it('handles corrupted JSON file gracefully', function () {
         $sessionId = 'test-session';
-        
+
         // Create a corrupted JSON file manually
         $filePath = $this->storagePath . '/' . preg_replace('/[^a-zA-Z0-9_-]/', '_', $sessionId) . '.json';
         file_put_contents($filePath, 'invalid json{');
@@ -212,11 +212,11 @@ describe('FileStorage', function () {
 
     it('returns true for exists on newly stored data', function () {
         $sessionId = 'test-session';
-        
+
         expect($this->storage->exists($sessionId))->toBeFalse();
-        
+
         $this->storage->store($sessionId, ['messages' => []]);
-        
+
         expect($this->storage->exists($sessionId))->toBeTrue();
     });
 
@@ -228,7 +228,7 @@ describe('FileStorage', function () {
 
         $files = glob($this->storagePath . '/*.json');
         expect($files)->toHaveCount(1);
-        
+
         $filename = basename($files[0]);
         expect($filename)->not->toContain('..');
         expect($filename)->not->toContain('/');

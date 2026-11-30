@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\OpenAiModel;
 
 require_once __DIR__ . '/DummyLogger.php';
@@ -39,8 +38,9 @@ it('OpenAiModel throws NetworkException on cURL error', function () {
 
 it('OpenAiModel logs API error (no response) with logger', function () {
     $logger = new DummyLogger();
-    $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             if (isset($context['logger'])) {
                 $context['logger']->error('OpenAiModel API error: No response', ['response' => []]);
             }
@@ -53,8 +53,9 @@ it('OpenAiModel logs API error (no response) with logger', function () {
 
 it('OpenAiModel logs exception with logger', function () {
     $logger = new DummyLogger();
-    $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 throw new \Exception('Simulated');
             } catch (\Throwable $e) {

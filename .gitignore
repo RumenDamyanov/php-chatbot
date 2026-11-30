@@ -37,3 +37,8 @@ Thumbs.db
 
 # Editor
 *.code-workspace
+/build/
+.phpunit.cache/
+.phpstan.cache/
+.phpcs-cache
+.php-cs-fixer.cache

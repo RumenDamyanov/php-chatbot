@@ -124,12 +124,14 @@ it(
             {
                 return ChatResponse::fromString('x', 'needs-arg');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'needs-arg';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }
@@ -172,12 +174,14 @@ it(
             {
                 return ChatResponse::fromString('ok', 'optional-arg');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'optional-arg';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }
@@ -220,12 +224,14 @@ it(
             {
                 return ChatResponse::fromString('fail', 'throws-in-ctor');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'throws-in-ctor';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }
@@ -246,8 +252,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        abstract class AbstractModel
-            implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
+        abstract class AbstractModel implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
         {
             /**
              * Get a response (dummy).
@@ -257,16 +262,18 @@ it(
              *
              * @return ChatResponse
              */
-            public function getResponse(string $input, array $context = []) : ChatResponse
+            public function getResponse(string $input, array $context = []): ChatResponse
             {
                 return ChatResponse::fromString('abstract', 'abstract-model');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'abstract-model';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }
@@ -287,8 +294,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        interface InterfaceModel
-            extends \Rumenx\PhpChatbot\Contracts\AiModelInterface
+        interface InterfaceModel extends \Rumenx\PhpChatbot\Contracts\AiModelInterface
         {
         }
         expect(fn() => ModelFactory::make(['model' => InterfaceModel::class]))
@@ -308,8 +314,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        class PrivateCtorModel
-            implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
+        class PrivateCtorModel implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
         {
             /**
              * Private constructor.
@@ -325,16 +330,18 @@ it(
              *
              * @return ChatResponse
              */
-            public function getResponse(string $input, array $context = []) : ChatResponse
+            public function getResponse(string $input, array $context = []): ChatResponse
             {
                 return ChatResponse::fromString('private', 'private-ctor');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'private-ctor';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }
@@ -355,8 +362,7 @@ it(
          * @license  MIT License (https://opensource.org/licenses/MIT)
          * @link     https://github.com/RumenDamyanov/php-chatbot
          */
-        final class FinalPrivateCtorModel
-            implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
+        final class FinalPrivateCtorModel implements \Rumenx\PhpChatbot\Contracts\AiModelInterface
         {
             /**
              * Private constructor.
@@ -372,16 +378,18 @@ it(
              *
              * @return ChatResponse
              */
-            public function getResponse(string $input, array $context = []) : ChatResponse
+            public function getResponse(string $input, array $context = []): ChatResponse
             {
                 return ChatResponse::fromString('final', 'final-private-ctor');
             }
-            
-            public function getModel(): string {
+
+            public function getModel(): string
+            {
                 return 'final-private-ctor';
             }
-            
-            public function setModel(string $model): void {
+
+            public function setModel(string $model): void
+            {
                 // No-op
             }
         }

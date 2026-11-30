@@ -10,17 +10,31 @@ on:
 
 jobs:
   phpstan:
+    name: PHPStan Static Analysis
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        php-version: ['8.3']
+
     steps:
-      - uses: actions/checkout@v7
-      - name: Set up PHP
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-version }}
-      - name: Install dependencies
-        run: composer install --prefer-dist --no-interaction
-      - name: Run static analysis
+          php-version: 8.3
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick
+          coverage: none
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ~/.composer/cache/files
+          key: dependencies-php-8.3-composer-${{ hashFiles('composer.json') }}
+          restore-keys: |
+            dependencies-php-8.3-composer-
+            dependencies-php-
+
+      - name: Install Composer dependencies
+        run: composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+
+      - name: Run PHPStan
         run: composer analyze

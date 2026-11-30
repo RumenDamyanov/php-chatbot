@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
-
 use Rumenx\PhpChatbot\Models\OpenAiModel;
 
 it('OpenAiModel throws NetworkException on curl failure', function () {
@@ -18,8 +17,9 @@ it('OpenAiModel throws NetworkException on curl failure', function () {
 });
 
 it('OpenAiModel returns fallback on missing choices', function () {
-    $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             // Simulate OpenAiModel fallback logic
             $content = json_encode(['status' => 'error', 'message' => '[OpenAI] No response.']);
             return ChatResponse::fromString($content, 'gpt-3.5-turbo');
@@ -32,12 +32,14 @@ it('OpenAiModel returns fallback on missing choices', function () {
 it('OpenAiModel logs exception if logger provided', function () {
     $logger = new class extends Psr\Log\NullLogger {
         public array $logs = [];
-        public function error($message, array $context = []): void {
+        public function error($message, array $context = []): void
+        {
             $this->logs[] = $message;
         }
     };
-    $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
-        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse {
+    $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        public function getResponse(string $input, array $context = []): \Rumenx\PhpChatbot\Support\ChatResponse
+        {
             try {
                 throw new \Exception('Simulated');
             } catch (\Throwable $e) {
@@ -62,7 +64,7 @@ it('OpenAiModel setModel and getModel', function () {
 it(
     'OpenAiModel returns content if API response is valid',
     function () {
-        $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
             /**
              * Simulate valid OpenAI API response.
              *
@@ -82,7 +84,8 @@ it(
                         ]
                     ]
                 ];
-                if (is_array($response)
+                if (
+                    is_array($response)
                     && isset($response['choices'][0]['message']['content'])
                     && is_string($response['choices'][0]['message']['content'])
                 ) {
@@ -99,7 +102,7 @@ it(
 it(
     'OpenAiModel uses max_tokens and temperature from context',
     function () {
-        $model = new class('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
+        $model = new class ('dummy', 'gpt-3.5-turbo') extends OpenAiModel {
             public $lastData = [];
             /**
              * Capture max_tokens and temperature for test.
@@ -113,12 +116,14 @@ it(
             {
                 $maxTokens = 256;
                 $temperature = 0.7;
-                if (isset($context['max_tokens'])
+                if (
+                    isset($context['max_tokens'])
                     && is_numeric($context['max_tokens'])
                 ) {
                     $maxTokens = (int) $context['max_tokens'];
                 }
-                if (isset($context['temperature'])
+                if (
+                    isset($context['temperature'])
                     && is_numeric($context['temperature'])
                 ) {
                     $temperature = (float) $context['temperature'];
