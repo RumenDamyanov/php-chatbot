@@ -49,7 +49,8 @@ it('MetaModel throws NetworkException on cURL error', function () {
 });
 
 it('XaiModel throws NetworkException on cURL error', function () {
-    $model = new XaiModel('dummy', 'grok-1', 'http://localhost:9999/invalid');
+    $client = (new \Tests\Helpers\MockHttpClient())->setFailure('connection refused');
+    $model = new XaiModel('dummy', 'grok-1', 'http://localhost:9999/invalid', $client);
     try {
         $model->getResponse('test');
         expect(false)->toBeTrue('Expected NetworkException to be thrown');

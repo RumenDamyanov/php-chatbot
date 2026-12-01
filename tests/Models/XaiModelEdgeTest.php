@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 use Rumenx\PhpChatbot\Support\ChatResponse;
 use Rumenx\PhpChatbot\Models\XaiModel;
+use Tests\Helpers\MockHttpClient;
+
+function xaiModelWithApiError(string $model = 'grok-4.6'): XaiModel
+{
+    $client = (new MockHttpClient())->setMockResponse('{"error":"unauthorized"}');
+
+    return new XaiModel('dummy', $model, 'https://api.x.ai/v1/chat/completions', $client);
+}
 
 it('XaiModel throws ApiException if context missing', function () {
-    $model = new XaiModel('dummy');
+    $model = xaiModelWithApiError();
     try {
         $model->getResponse('test');
         expect(false)->toBeTrue('Expected ApiException to be thrown');
@@ -16,7 +24,7 @@ it('XaiModel throws ApiException if context missing', function () {
 });
 
 it('XaiModel throws ApiException with custom prompt', function () {
-    $model = new XaiModel('dummy');
+    $model = xaiModelWithApiError();
     try {
         $model->getResponse('test', ['prompt' => 'Custom!']);
         expect(false)->toBeTrue('Expected ApiException to be thrown');
@@ -26,7 +34,7 @@ it('XaiModel throws ApiException with custom prompt', function () {
 });
 
 it('XaiModel throws ApiException with non-string prompt', function () {
-    $model = new XaiModel('dummy');
+    $model = xaiModelWithApiError();
     try {
         $model->getResponse('test', ['prompt' => 123]);
         expect(false)->toBeTrue('Expected ApiException to be thrown');
@@ -36,7 +44,8 @@ it('XaiModel throws ApiException with non-string prompt', function () {
 });
 
 it('XaiModel throws NetworkException on cURL error', function () {
-    $model = new XaiModel('dummy', 'grok-1', 'http://localhost:9999/invalid');
+    $client = (new MockHttpClient())->setFailure('connection refused');
+    $model = new XaiModel('dummy', 'grok-1', 'http://localhost:9999/invalid', $client);
     try {
         $model->getResponse('test');
         expect(false)->toBeTrue('Expected NetworkException to be thrown');

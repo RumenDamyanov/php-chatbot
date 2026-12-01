@@ -58,7 +58,8 @@ it(
 it(
     'XaiModel throws exception on getResponse',
     function () {
-        $model = new XaiModel('dummy', 'grok-1');
+        $client = (new \Tests\Helpers\MockHttpClient())->setMockResponse('{"error":"unauthorized"}');
+        $model = new XaiModel('dummy', 'grok-1', 'https://api.x.ai/v1/chat/completions', $client);
         try {
             $model->getResponse('Hi!');
             expect(false)->toBeTrue('Expected ApiException to be thrown');

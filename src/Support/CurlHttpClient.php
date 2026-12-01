@@ -40,6 +40,7 @@ class CurlHttpClient implements HttpClientInterface
         curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $curlHeaders);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 10);
 
         // Handle streaming with callback
         if ($streamCallback !== null) {

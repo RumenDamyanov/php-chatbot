@@ -9,6 +9,7 @@ use Rumenx\PhpChatbot\Models\MetaModel;
 use Rumenx\PhpChatbot\Models\DeepSeekAiModel;
 use Rumenx\PhpChatbot\Models\DefaultAiModel;
 use Rumenx\PhpChatbot\Models\OpenAiModel;
+use Tests\Helpers\MockHttpClient;
 
 it('AnthropicModel throws exception with invalid key', function () {
     $model = new AnthropicModel('dummy-key', 'claude-3-sonnet-20240229');
@@ -21,7 +22,8 @@ it('AnthropicModel throws exception with invalid key', function () {
 });
 
 it('XaiModel throws exception with invalid key', function () {
-    $model = new XaiModel('dummy-key', 'grok-1');
+    $client = (new MockHttpClient())->setMockResponse('{"error":"unauthorized"}');
+    $model = new XaiModel('dummy-key', 'grok-1', 'https://api.x.ai/v1/chat/completions', $client);
     try {
         $model->getResponse('Hi!');
         expect(false)->toBeTrue('Expected ApiException to be thrown');

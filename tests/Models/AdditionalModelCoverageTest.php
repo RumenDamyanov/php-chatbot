@@ -135,7 +135,8 @@ describe(
         it(
             'XaiModel throws exception with numeric temperature and max_tokens',
             function () {
-                $model = new XaiModel('test-api-key');
+                $client = (new \Tests\Helpers\MockHttpClient())->setMockResponse('{"error":"unauthorized"}');
+                $model = new XaiModel('test-api-key', 'grok-4.6', 'https://api.x.ai/v1/chat/completions', $client);
 
                 $context = [
                     'temperature' => 0.7,  // numeric float
@@ -154,7 +155,8 @@ describe(
         it(
             'XaiModel throws exception with numeric values as strings',
             function () {
-                $model = new XaiModel('test-api-key');
+                $client = (new \Tests\Helpers\MockHttpClient())->setMockResponse('{"error":"unauthorized"}');
+                $model = new XaiModel('test-api-key', 'grok-4.6', 'https://api.x.ai/v1/chat/completions', $client);
 
                 $context = [
                     'temperature' => '0.2',  // string that is numeric

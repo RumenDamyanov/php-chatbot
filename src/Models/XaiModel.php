@@ -61,7 +61,7 @@ class XaiModel implements StreamableModelInterface
     public function __construct(
         string $apiKey,
         string $model = 'grok-4.6',
-        string $endpoint = 'https://api.xai.com/v1/chat',
+        string $endpoint = 'https://api.x.ai/v1/chat/completions',
         ?HttpClientInterface $httpClient = null
     ) {
         $this->apiKey = $apiKey;
@@ -159,54 +159,38 @@ class XaiModel implements StreamableModelInterface
                 'max_tokens' => $maxTokens,
                 'temperature' => $temperature,
             ];
-            $ch = curl_init($this->endpoint);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_POST, true);
-            curl_setopt(
-                $ch,
-                CURLOPT_HTTPHEADER,
-                [
-                    'Content-Type: application/json',
-                    'Authorization: Bearer ' . $this->apiKey,
-                ]
-            );
-            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
-
-            // Disable SSL verification in test mode (macOS SIP certificate issue workaround)
-            if (getenv('PHP_CHATBOT_TEST_MODE') === '1') {
-                /** @phpstan-ignore-next-line */
-                curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-                /** @phpstan-ignore-next-line */
-                curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-            }
-
-            $result = curl_exec($ch);
-            if ($result === false) {
-                $error = curl_error($ch);
-                $errorCode = curl_errno($ch);
+            $payload = json_encode($data);
+            try {
+                $result = $this->httpClient->post(
+                    $this->endpoint,
+                    [
+                        'Content-Type' => 'application/json',
+                        'Authorization' => 'Bearer ' . $this->apiKey,
+                    ],
+                    $payload === false ? '' : $payload
+                );
+            } catch (\RuntimeException $e) {
                 if (
                     isset($context['logger'])
                     && $context['logger'] instanceof \Psr\Log\LoggerInterface
                 ) {
                     $context['logger']->error(
-                        'XaiModel cURL error: ' . $error,
-                        ['data' => $data, 'curl_error_code' => $errorCode]
+                        'XaiModel cURL error: ' . $e->getMessage(),
+                        ['data' => $data]
                     );
                 }
-                curl_close($ch);
 
-                // Throw NetworkException for cURL errors
                 throw new NetworkException(
-                    '[xAI] Network error: ' . $error,
-                    $errorCode,
-                    $error
+                    '[xAI] Network error: ' . $e->getMessage(),
+                    0,
+                    $e->getMessage(),
+                    $e
                 );
             }
 
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
+            $httpCode = null;
 
-            $response = json_decode(is_string($result) ? $result : '', true);
+            $response = json_decode($result, true);
 
             // Check for successful response
             if (
@@ -233,7 +217,7 @@ class XaiModel implements StreamableModelInterface
             throw new ApiException(
                 '[xAI] Invalid API response: No content in response',
                 $httpCode,
-                is_string($result) ? $result : json_encode($response)
+                $result
             );
         } catch (NetworkException | ApiException $e) {
             // Re-throw our custom exceptions
