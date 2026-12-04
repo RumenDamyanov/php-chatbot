@@ -19,8 +19,9 @@ This is the PHP implementation of our multi-language chatbot library:
 - 🐘 **[php-chatbot](https://github.com/RumenDamyanov/php-chatbot)** - PHP implementation (this package)
 - 📘 **[npm-chatbot](https://github.com/RumenDamyanov/npm-chatbot)** - TypeScript/JavaScript implementation
 - 🔷 **[go-chatbot](https://github.com/RumenDamyanov/go-chatbot)** - Go implementation
+- 🦀 **[rust-chatbot](https://github.com/RumenDamyanov/rust-chatbot)** - Rust implementation
 
-These are the chatbot packages for PHP, TypeScript, and Go.
+These are the chatbot packages for PHP, TypeScript, Go, and Rust. Each repository documents its own methods.
 
 ## 🔗 Recommended Projects
 
