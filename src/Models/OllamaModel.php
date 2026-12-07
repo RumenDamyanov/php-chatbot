@@ -111,7 +111,6 @@ class OllamaModel implements AiModelInterface
         $err = curl_error($ch);
         $errorCode = curl_errno($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($result === false) {
             // Throw NetworkException for cURL errors

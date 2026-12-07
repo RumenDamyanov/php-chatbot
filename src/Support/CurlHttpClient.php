@@ -59,11 +59,9 @@ class CurlHttpClient implements HttpClientInterface
 
         if ($result === false) {
             $error = curl_error($ch);
-            curl_close($ch);
             throw new \RuntimeException('cURL request failed: ' . $error);
         }
 
-        curl_close($ch);
 
         return $streamCallback !== null ? '' : (string) $result;
     }

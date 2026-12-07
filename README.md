@@ -31,6 +31,8 @@ These are the chatbot packages for PHP, TypeScript, Go, and Rust. Each repositor
 - 🔍 **[php-seo](https://github.com/RumenDamyanov/php-seo)** - Meta tags, structured data, and SEO helpers
 - 🗺️ **[php-sitemap](https://github.com/RumenDamyanov/php-sitemap)** - XML, HTML, text, and Google News sitemaps
 - 👤 **[php-vcard](https://github.com/RumenDamyanov/php-vcard)** - vCard contact files for PHP applications
+- 🧮 **[php-assign](https://github.com/RumenDamyanov/php-assign)** - linear assignment for rectangular cost tables
+- 🔤 **[php-langid](https://github.com/RumenDamyanov/php-langid)** - language detection for text and files
 
 ## Features
 

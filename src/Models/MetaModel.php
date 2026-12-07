@@ -178,7 +178,6 @@ class MetaModel implements StreamableModelInterface
                         ['data' => $data, 'curl_error_code' => $errorCode]
                     );
                 }
-                curl_close($ch);
 
                 // Throw NetworkException for cURL errors
                 throw new NetworkException(
@@ -189,7 +188,6 @@ class MetaModel implements StreamableModelInterface
             }
 
             $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
 
             $response = json_decode(is_string($result) ? $result : '', true);
 
